@@ -1,0 +1,11 @@
+@'
+const { Pool } = require("pg");
+
+module.exports = new Pool({
+  host: process.env.DB_HOST || "localhost",
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  port: 5432,
+});
+'@ | Set-Content -Encoding utf8 src\db.js
