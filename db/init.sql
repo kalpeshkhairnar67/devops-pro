@@ -21,4 +21,3 @@ INSERT INTO products (name, price, category, image) VALUES
 ('Backpack', 999, 'accessories', 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400'),
 ('Sneakers', 1799, 'shoes', 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400'),
 ('Sunglasses', 799, 'accessories', 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400');
-'@ | Set-Content -Encoding utf8 db\init.sql

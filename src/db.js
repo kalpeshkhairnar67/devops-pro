@@ -7,4 +7,3 @@ module.exports = new Pool({
   database: process.env.DB_NAME,
   port: 5432,
 });
-'@ | Set-Content -Encoding utf8 src\db.js
