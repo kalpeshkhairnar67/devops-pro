@@ -13,7 +13,6 @@ CREATE TABLE IF NOT EXISTS subscribers (
 );
 
 INSERT INTO products (name, price, category, image) VALUES
-('Wireless Headphones', 149922, 'electronics', 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400'),
 ('Smart Watch', 2499, 'electronics', 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400'),
 ('Casual T-Shirt', 599, 'fashion', 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400'),
 ('Running Shoes', 1999, 'shoes', 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400'),
