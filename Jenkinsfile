@@ -8,7 +8,7 @@ pipeline {
     stages {
         stage('Build Image') {
             steps {
-                sh 'docker build -t $IMAGE:latest .'
+                sh 'docker build --no-cache -t $IMAGE:latest .'
             }
         }
 
@@ -26,10 +26,13 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                sh '''
-                  docker rm -f shopkart || true
-                  docker run -d --name shopkart --restart always -p 80:3000 $IMAGE:latest
-                '''
+                withCredentials([usernamePassword(credentialsId: 'db-creds',
+                                 usernameVariable: 'DB_USER', passwordVariable: 'DB_PASSWORD')]) {
+                    sh '''
+                      docker rm -f shopkart || true
+                      docker compose up -d --force-recreate
+                    '''
+                }
             }
         }
     }
